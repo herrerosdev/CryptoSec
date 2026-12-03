@@ -71,7 +71,7 @@ var Login_solution = [{
         
 
       },
-      "item": [
+      "itemSelected": [
   // ==================== CABECERA PRINCIPAL ====================
   {
     "item": get.item(ID.ITEM.TITLE).bd_key,
@@ -79,6 +79,17 @@ var Login_solution = [{
     "tag": "h1",
     "attributes": { "class": ["Title"] },
     "targetNodeId": "post-title"
+  },
+
+  {
+    "item": get.item(ID.ITEM.BUTTON).bd_key,
+    "innerHtml": "Login",
+    "attributes": { "class": [""] },
+    "action": {
+        click: `
+             CSession.GALSAN_DoLogin(document.getElementById("Username").value, document.getElementById("Password").value, 10, '', './index.php', './PrivateArea.php')
+          `}
+   
   },
 
 // ==================== SECCIÓN 1 ====================
