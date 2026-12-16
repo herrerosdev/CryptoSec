@@ -61,12 +61,81 @@ CBlocks.Processor(
  */
 
 
-var Login_solution = [{
+var page =  ["login popup":{
+  "block": "block-popup-0004",
+  "view": "popup-blue-0000",
+  "order": 0,
+  "autoincrement": "0",
+  //"id": "login_popup",
+  "config": {
+    "startVisible": true
+
+  },
+  "itemSelected": [
+    // ==================== CABECERA PRINCIPAL ====================
+    {
+      "item": get.item(ID.ITEM.TITLE).bd_key,
+      "innerHtml": "Concurrencia extrema en C++20: Patrones sin bloqueos (lock-free) para sistemas de alta frecuencia",
+      "tag": "h1",
+      "attributes": { "class": ["Title"] },
+      "targetNodeId": "post-title"
+    },
+
+
+    // ==================== SECCIÓN 1 ====================
+    {
+      "item": get.item(ID.ITEM.INPUT_TEXT).bd_key,
+      "innerHtml": "",
+      "attributes": { "class": [], "type": "text", "placeholder": "Username", "id": "Username" }
+    },
+    {
+      "item": get.item(ID.ITEM.PASSWORD).bd_key,
+      "innerHtml": "",
+      "attributes": {
+        "class": [],
+        "type": "password",
+        "required": "",
+        "id": "Password",
+        "placeholder": "P4assword"
+      }
+    },
+
+
+    {
+      "item": get.item(ID.ITEM.BUTTON).bd_key,
+      "innerHtml": "Login",
+      "attributes": { "class": [""] },
+      "action": {
+        click: `
+             CSession.GALSAN_DoLogin(document.getElementById("Username").value, document.getElementById("Password").value, 10, '', './index.php', './PrivateArea.php')
+          `}
+
+    },
+
+    {
+      "item": get.item(ID.ITEM.BUTTON).bd_key,
+      "innerHtml": "Register",
+      "attributes": { "class": [""] },
+      "action": {
+        click: `
+            $( "#${id}" ).fadeOut(1000);
+          `}
+
+    },
+
+
+
+  ],
+},
+
+
+{
   "block": "block-popup-0004",
   "view": "popup-blue-0000",
   "order": 1,
   "autoincrement": "1",
-  //"id": "login_popup",
+  //      "attributes": { "class": ["Title"]},
+
   "config": {
     "startVisible": false
 
@@ -77,7 +146,7 @@ var Login_solution = [{
       "item": get.item(ID.ITEM.TITLE).bd_key,
       "innerHtml": "Concurrencia extrema en C++20: Patrones sin bloqueos (lock-free) para sistemas de alta frecuencia",
       "tag": "h1",
-      "attributes": { "class": ["Title"] },
+      "attributes": { "class": ["Title"]},
       "targetNodeId": "post-title"
     },
 
@@ -198,7 +267,7 @@ var Login_solution = [{
   let CMSPage = new HandlerCMS();   */
 
 
-Login_solution.config = {
+page.config = {
   baseEvent: false,
   featureEvent: true,
   isSpa: false,
@@ -206,4 +275,6 @@ Login_solution.config = {
   initPointer: { x: 0, y: 0 }
 };
 
-this.LOGIN_SOLUTION = new Builder(Login_solution)
+
+
+Page.$(page)

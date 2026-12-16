@@ -33,6 +33,8 @@ include_js_Client_files('js/galsan/');
 <script src='js/plasma/class/cms-handler.js?=<?filesize('js/plasma/class/cms-handler.js')?>' defer></script>
 <script src='js/plasma/class/router.js?=<?filesize('js/plasma/class/router.js')?>' defer></script>
 <script src='js/plasma/class/block.js?=<?filesize('js/plasma/class/block.js')?>' defer></script>
+<script src='js/plasma/class/page.js?=<?filesize('js/plasma/class/page.js')?>' defer></script>
+
 
 
 <!-- === SUBCLASES === -->
