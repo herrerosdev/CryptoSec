@@ -61,7 +61,7 @@ CBlocks.Processor(
  */
 
 
-var page =  ["login popup":{
+var page =  [{
   "block": "block-popup-0004",
   "view": "popup-blue-0000",
   "order": 0,
