@@ -75,7 +75,7 @@ var page =  [{
     // ==================== CABECERA PRINCIPAL ====================
     {
       "item": get.item(ID.ITEM.TITLE).bd_key,
-      "innerHtml": "Concurrencia extrema en C++20: Patrones sin bloqueos (lock-free) para sistemas de alta frecuencia",
+      "innerHtml": "Login",
       "tag": "h1",
       "attributes": { "class": ["Title"] },
       "targetNodeId": "post-title"
@@ -117,10 +117,7 @@ var page =  [{
       "innerHtml": "Register",
       "attributes": { "class": [""] },
       "action": {
-        click: `
-            $( "#${id}" ).fadeOut(1000);
-          `}
-
+        click: `document.getElementById('register_popup').style.display = 'flex';`}
     },
 
 
@@ -134,8 +131,7 @@ var page =  [{
   "view": "popup-blue-0000",
   "order": 1,
   "autoincrement": "1",
-  //      "attributes": { "class": ["Title"]},
-
+  "attributes": { "id": "register_popup"},
   "config": {
     "startVisible": false
 
@@ -144,7 +140,7 @@ var page =  [{
     // ==================== CABECERA PRINCIPAL ====================
     {
       "item": get.item(ID.ITEM.TITLE).bd_key,
-      "innerHtml": "Concurrencia extrema en C++20: Patrones sin bloqueos (lock-free) para sistemas de alta frecuencia",
+      "innerHtml": "Register",
       "tag": "h1",
       "attributes": { "class": ["Title"]},
       "targetNodeId": "post-title"
